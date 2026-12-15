@@ -1,0 +1,178 @@
+[
+ [
+  "What was total revenue?",
+  [
+   [
+    630
+   ]
+  ]
+ ],
+ [
+  "Sum all sales",
+  [
+   [
+    630
+   ]
+  ]
+ ],
+ [
+  "How many products?",
+  [
+   [
+    2
+   ]
+  ]
+ ],
+ [
+  "Count distinct products",
+  [
+   [
+    2
+   ]
+  ]
+ ],
+ [
+  "How many days?",
+  [
+   [
+    35
+   ]
+  ]
+ ],
+ [
+  "Count trading days",
+  [
+   [
+    35
+   ]
+  ]
+ ],
+ [
+  "What was the best day?",
+  [
+   [
+    "2026-02-04",
+    35
+   ]
+  ]
+ ],
+ [
+  "Highest revenue date",
+  [
+   [
+    "2026-02-04",
+    35
+   ]
+  ]
+ ],
+ [
+  "Worst day",
+  [
+   [
+    "2026-01-01",
+    1
+   ]
+  ]
+ ],
+ [
+  "Lowest revenue date",
+  [
+   [
+    "2026-01-01",
+    1
+   ]
+  ]
+ ],
+ [
+  "Show top product",
+  [
+   [
+    "A",
+    324
+   ]
+  ]
+ ],
+ [
+  "Best selling product",
+  [
+   [
+    "A",
+    324
+   ]
+  ]
+ ],
+ [
+  "Mean daily revenue",
+  [
+   [
+    18
+   ]
+  ]
+ ],
+ [
+  "Average daily sales",
+  [
+   [
+    18
+   ]
+  ]
+ ],
+ [
+  "What were sales last week?",
+  [
+   [
+    224
+   ]
+  ]
+ ],
+ [
+  "Revenue over the last 7 days",
+  [
+   [
+    224
+   ]
+  ]
+ ],
+ [
+  "Show revenue by product",
+  [
+   [
+    "A",
+    324
+   ],
+   [
+    "B",
+    306
+   ]
+  ]
+ ],
+ [
+  "Sales per product",
+  [
+   [
+    "A",
+    324
+   ],
+   [
+    "B",
+    306
+   ]
+  ]
+ ],
+ [
+  "Most recent date",
+  [
+   [
+    "2026-02-04"
+   ]
+  ]
+ ],
+ [
+  "Latest day",
+  [
+   [
+    "2026-02-04"
+   ]
+  ]
+ ]
+]

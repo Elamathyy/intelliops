@@ -18,4 +18,5 @@ jobs:
       - run: docker build -t intelliops .
       - run: |
           docker run -d -p 8000:8000 intelliops
-          curl --retry 10 --retry-connrefused -fsS http://localhost:8000/health
+          curl --retry 15 --retry-delay 2 --retry-all-errors -fsS http://localhost:8000/health
+

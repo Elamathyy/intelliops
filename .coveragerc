@@ -1,5 +1,5 @@
 [run]
-source = app,ingest,forecast,benchmark,retail
+source = app,ingest,forecast,benchmark,retail,questions
 [report]
 exclude_lines =
     if __name__ == .__main__.:

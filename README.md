@@ -1,5 +1,7 @@
 # IntelliOps
 
+[![CI](https://github.com/Elamathyy/intelliops/actions/workflows/ci.yml/badge.svg)](https://github.com/Elamathyy/intelliops/actions/workflows/ci.yml)
+
 [Open the live dashboard](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site) · [90-second visual walkthrough](demo.mp4) · [Daily predictions](daily.csv) · [Metrics by horizon](metrics.csv)
 
 Compare a forecast against what a planner could have known on the day. Choose **Bike demand** to inspect the biggest miss. The retail tabs use a separate synthetic dataset or your CSV. In the hosted demo, calculations stay in your browser.
@@ -74,6 +76,12 @@ Use UTF-8, one record per line, with header `date,product,revenue` or `date,prod
 The retail model uses up to eight selection weeks, a separate final test week and then a full refit. Product estimates distribute daily totals by recent weekday shares with largest-remainder rounding. These are allocations. Break-even inputs are independent user assumptions. A 10% discount requires 11.11% more units to maintain revenue. Promotions confound observed prices, so the calculator does not estimate elasticity.
 
 Next steps include validating on a new time period, monitoring coverage by weekday and testing the effect of known service closures.
+
+## Ask the local API
+
+Post the same raw CSV body to `/ask?question=total%20revenue`. The response includes the executed SQL and rows. Ten supported intents use fixed SELECT templates, a read-only connection, a sales-only table policy, a 100-row cap and a one-second SQLite execution budget. The endpoint shares the upload limit. No model credentials or outside data transfer are required.
+
+All 20 [curated examples](questions.json) matched their expected results on a 35-day fixture after correcting the parser for “the best day”. These examples are regression tests, not a blind evaluation. Arbitrary English and profit questions are unsupported and return 422. This feature is available on the Python API only.
 
 ## Data credits
 

@@ -8,6 +8,7 @@ import time
 from collections import deque
 from pydantic import BaseModel
 from ingest import analyse
+from questions import answer
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 
@@ -84,6 +85,15 @@ def demo():
 
 @app.post("/analyse", response_model=Analysis)
 async def upload(request: Request):
+    return await process(request)
+
+
+@app.post("/ask")
+async def ask(request: Request, question: str) -> dict:
+    return await process(request, question)
+
+
+async def process(request: Request, question: str | None = None) -> dict:
     from starlette.concurrency import run_in_threadpool
 
     now = time.monotonic()
@@ -98,6 +108,8 @@ async def upload(request: Request):
             raise HTTPException(413, "CSV exceeds 1 MB.")
         data.extend(chunk)
     try:
+        if question is not None:
+            return await run_in_threadpool(answer, question, data.decode("utf-8-sig"))
         return await run_in_threadpool(analyse, data.decode("utf-8-sig"))
     except (ValueError, csv.Error) as exc:
         raise HTTPException(422, str(exc)) from exc
