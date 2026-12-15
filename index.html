@@ -54,6 +54,7 @@ footer{padding:18px 0;color:#646d88}
 <nav><button>Overview</button><button>Products</button><button>Forecast lab</button><button>Break-even</button><button>Bike demand</button></nav>
 <div class="tools"><button id="reset">Reset demo</button><label>↑ Import CSV<input type="file" accept=".csv" id="file"></label></div></header>
 <main>
+<small id="privacy"></small>
 <div class="row"><div><h1></h1><p id="source">Loading sales…</p></div>
 <div class="tools"><select aria-label="Reporting period" id="period"></select><button class="outline" onclick="window.print()">Print report</button><a class="primary" id="export" download="forecast.csv">↓ Forecast CSV</a></div></div>
 <div id="status" role="alert"></div>
@@ -407,12 +408,13 @@ function show(index){
 }
 tabs.forEach((t,i)=>t.onclick=()=>show(i))
 $('#period').onchange=()=>show(page)
+$('#privacy').textContent = local ? 'Local processing · CSV files stay on this device.' : 'CSV imports are sent to the server for analysis and discarded after processing. Use the offline version for sensitive data.'
 async function load(file) {
   $('#status').textContent = ''
   $('#file').disabled = $('#reset').disabled = true
   try {
+    if (file?.size > 1000000) throw Error('CSV exceeds 1 MB.')
     if (local) {
-      if (file?.size > 1000000) throw Error('CSV exceeds 1 MB.')
       return render(analyse(file ? await file.text() : sampleCSV),file?.name || 'Synthetic retail data')
     }
     const res = file ? await fetch('/analyse',{method:'POST',body:file}) : await fetch('/demo')
