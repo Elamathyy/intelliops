@@ -4,15 +4,15 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11", cache: pip}
       - run: pip install -r requirements.txt
       - run: ruff check .
       - run: python -m pytest --cov --cov-report=term-missing
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: {node-version: 22}
       - run: npm install && npx playwright install --with-deps chromium && npm test
       - run: docker build -t intelliops .
