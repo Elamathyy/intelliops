@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Elamathyy/intelliops/actions/workflows/ci.yml/badge.svg)](https://github.com/Elamathyy/intelliops/actions/workflows/ci.yml)
 
-[Open the live dashboard](https://intelliops-elamathy.reflectivebuttercup1.chatgpt.site) · [90-second visual walkthrough](demo.mp4) · [Daily predictions](daily.csv) · [Metrics by horizon](metrics.csv)
+[Open the live dashboard](https://intelliops-elamathy.onrender.com) · [90-second visual walkthrough](demo.mp4) · [Daily predictions](daily.csv) · [Metrics by horizon](metrics.csv)
 
-Compare a forecast against what a planner could have known on the day. Choose **Bike demand** to inspect the biggest miss. The retail tabs use a separate synthetic dataset or your CSV. In the hosted demo, calculations stay in your browser.
+Compare a forecast against what a planner could have known on the day. Choose **Bike demand** to inspect the biggest miss. The retail tabs use a separate synthetic dataset or your CSV. On Render, uploads are processed in memory by FastAPI and discarded after the request. For local processing, download and open index.html.
 
 ![Bike demand forecast comparison](demand.png)
 
@@ -51,7 +51,7 @@ Browser → local CSV parser or FastAPI → SQLite aggregation → rolling forec
         → product attribution, weekly replay, scenario calculator and CSV downloads
 ```
 
-The hosted page and double-click mode run JavaScript. In API mode Python handles retail forecasts. The browser test starts a real API process and checks all seven sample predictions within ₹1. The bike dashboard reads saved predictions in both modes.
+Render serves the dashboard and runs the Python forecast API. Double-click mode uses JavaScript locally. The browser test starts a real API process and checks all seven sample predictions within ₹1. The bike dashboard reads saved predictions in both modes.
 
 ## Run and contribute
 
@@ -67,7 +67,7 @@ make run
 
 Without Make, run `ruff check .`, `python -m pytest --cov --cov-report=term-missing`, `npm test` and `python -m uvicorn app:app`. Open [localhost](http://127.0.0.1:8000) or [API docs](http://127.0.0.1:8000/docs). Use `BROWSER_CHANNEL=chrome` for installed Chrome. Rebuild results with `make benchmark` or run each study script with its ZIP path. Re-lock with `uv pip compile requirements.in --universal --python-version 3.11 -o requirements.txt`. Verify metrics before submitting a change.
 
-For Docker run `docker build -t intelliops .` then `docker run --rm -p 8000:8000 intelliops`. Render configuration is included. The live link hosts the browser version only.
+For Docker run `docker build -t intelliops .` then `docker run --rm -p 8000:8000 intelliops`. Render configuration is included. [API documentation](https://intelliops-elamathy.onrender.com/docs) · [Health check](https://intelliops-elamathy.onrender.com/health)
 
 ## CSV and limitations
 
