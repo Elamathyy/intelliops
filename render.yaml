@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: intelliops
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

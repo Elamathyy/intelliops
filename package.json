@@ -1,0 +1,1 @@
+{"name":"intelliops","private":true,"scripts":{"test":"node browser-test.cjs"},"devDependencies":{"playwright":"1.58.2"}}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.csv
+!daily.csv
+!metrics.csv
+!retail-results.csv
+.env
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.coverage
